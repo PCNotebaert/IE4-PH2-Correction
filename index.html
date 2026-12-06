@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Remédiation IE04 – Lois de l'électricité</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+/* VOICE : un cahier de remédiation clair, exigeant et bienveillant, pour des élèves de Seconde.
+   IDEA : le cahier d'exercices corrigé, page par page, avec les annotations du professeur dans la marge.
+   PICTURE : les schémas électriques et graphiques de l'interrogation redessinés, sur lesquels l'élève agit (flèches, curseurs).
+   COLOUR and TYPE : bleu encre en dominante, blanc, rouge correcteur pour l'obligatoire, vert des flèches de tension ; Lexend + Source Sans 3.
+   LAYOUT : bandeau de titre, rangée de liens vers les questions, puis une carte par question, étapes empilées. */
+:root{color-scheme:light dark;--bg:light-dark(#f6f8fa,#0d1a22);--card:light-dark(#fff,#13252f);--ink:light-dark(#14232c,#e6eef2);--mute:light-dark(#4d6270,#9fb4c0);--line:light-dark(#d5dfe5,#27414f);--blue:#0e4d64;--blue2:light-dark(#0e4d64,#5cc0e0);--red:light-dark(#c0392b,#ff7a6b);--redbg:light-dark(#fdecea,#3a1d1a);--org:light-dark(#b35c00,#ffb15c);--orgbg:light-dark(#fff4e5,#3a2a14);--blbg:light-dark(#e8f3f8,#16303c);--grn:light-dark(#1e7d46,#5fd394);--grnbg:light-dark(#e7f6ed,#173326);--gry:light-dark(#eef1f3,#1b2c35);--wire:light-dark(#14232c,#d5e2e8);--uarr:light-dark(#2e8b3a,#6fd67d);--iarr:light-dark(#d62828,#ff6b6b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Lexend,system-ui,sans-serif;line-height:1.15;text-wrap:balance;margin:0}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:900px;margin:0 auto}
+.scroll{overflow-x:auto}html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--blue);color:#fff}
+.hero h1{font-size:clamp(30px,5vw,48px)}
+.hero p{max-width:66ch;color:#d6ecf4;margin:.8em 0 0}
+.hero .kick{font-weight:600;color:#9fe0f5;margin:0 0 .6em}
+.reflex{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;margin-top:28px}
+.reflex div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:14px 16px}
+.reflex b{display:block;font-family:Lexend;font-weight:500;font-size:17px;margin-bottom:4px;color:#fff}
+.reflex span{color:#cfe6ee;font-size:15px}
+</style>
+<header class="band hero">
+  <div class="wrap">
+    <p class="kick">Seconde · Physique-chimie · PH2 – Les lois de l'électricité</p>
+    <h1>Remédiation de l'interrogation n° 4 : refaire les deux exercices pas à pas</h1>
+    <p>Pour chaque question, tu avances étape par étape, tu vérifies tes réponses et tu lis les encadrés. Les encadrés rouges sont <b>obligatoires</b>. Prends une feuille et rédige en même temps, comme le jour de l'interro de rattrapage.</p>
+    <div class="reflex">
+      <div><b>Nommer la loi</b><span>« On utilise la loi d'Ohm / des mailles / des nœuds. » À chaque fois.</span></div>
+      <div><b>Toujours les indices</b><span>$U_{ED}$, $U_{DC}$, $R_{Th}$… jamais $U$ ou $R$ tout seuls.</span></div>
+      <div><b>Convertir avant de calculer</b><span>$\text{mA} \to \text{A}$ avant l'application numérique, jamais après.</span></div>
+      <div><b>Lire la consigne</b><span>« Exprimer », « calculer », « justifier » : on fait exactement ce qui est demandé.</span></div>
+    </div>
+  </div>
+</header>
+
+<style>
+nav.qn{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
+nav.qn .in{display:flex;gap:6px;padding:8px max(5vw,16px);max-width:1000px;margin:0 auto;overflow-x:auto}
+nav.qn a{flex:none;text-decoration:none;color:var(--ink);font-weight:600;font-size:15px;padding:8px 12px;border-radius:999px;border:1px solid var(--line);min-height:40px;display:flex;align-items:center;gap:6px}
+nav.qn a.ok{background:var(--grnbg);border-color:var(--grn);color:var(--grn)}
+nav.qn .ex{color:var(--mute);font-size:13px;align-self:center;padding:0 4px;flex:none}
+@media(max-width:900px){nav.qn{position:static}}
+</style>
+<nav class="qn"><div class="in" id="nav"></div></nav>
+
+<style>
+main{padding-bottom:40px}
+.exh{max-width:900px;margin:40px auto 0;padding:0 max(5vw,16px)}
+.exh h2{font-size:clamp(24px,3.4vw,32px);color:var(--blue2)}
+.exh p{color:var(--mute);margin:.4em 0 0}
+.q{max-width:900px;margin:22px auto;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(18px,3vw,32px)}
+.q>h3{font-size:clamp(20px,2.6vw,24px);display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+.q>h3 .n{font-size:15px;color:#fff;background:var(--blue);border-radius:6px;padding:2px 8px;flex:none}
+.q>h3 .pts{font-size:14px;color:var(--mute);font-family:"Source Sans 3";font-weight:600}
+.q .enonce{background:var(--gry);border-radius:10px;padding:12px 16px;margin:14px 0;font-size:16px}
+.step{border-left:3px solid var(--line);padding:2px 0 2px 18px;margin:22px 0}
+.step>h4{margin:0 0 6px;font:600 17px Lexend,sans-serif;color:var(--blue2)}
+.step.done{border-left-color:var(--grn)}
+.call{border-radius:10px;padding:12px 16px;margin:14px 0;border:1px solid}
+.call>b:first-child{display:block;font-family:Lexend;font-weight:500;margin-bottom:2px}
+.ob{background:var(--redbg);border-color:var(--red)}.ob>b:first-child{color:var(--red)}
+.at{background:var(--orgbg);border-color:var(--org)}.at>b:first-child{color:var(--org)}
+.rt{background:var(--blbg);border-color:var(--blue2)}.rt>b:first-child{color:var(--blue2)}
+details.plus{border:1px dashed var(--line);border-radius:10px;padding:10px 16px;margin:14px 0}
+details.plus summary{cursor:pointer;font-weight:600;color:var(--blue2);min-height:28px}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0}
+.chk{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.chk label{font-weight:600}
+input.v{font:16px "Source Sans 3";padding:9px 12px;border:1px solid var(--line);border-radius:8px;width:150px;min-height:44px;background:var(--bg);color:var(--ink)}
+button{font:600 16px "Source Sans 3",sans-serif;cursor:pointer;border-radius:8px;min-height:44px;padding:8px 14px;border:1px solid var(--blue2);background:var(--card);color:var(--blue2)}
+button.go{background:var(--blue);color:#fff;border-color:var(--blue)}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #f2a541;outline-offset:2px}
+.fb{flex-basis:100%;font-size:16px;border-radius:8px;padding:0}
+.fb.ok{color:var(--grn);background:var(--grnbg);padding:8px 12px}
+.fb.ko{color:var(--red);background:var(--redbg);padding:8px 12px}
+.qcm{margin:10px 0}.qcm .opts{display:flex;flex-direction:column;gap:8px;margin:8px 0}
+.qcm .opts button,.pick .opts button,.ord button{text-align:left;color:var(--ink);border-color:var(--line);font-weight:400}
+.qcm .opts button.good,.pick .opts button.good{border-color:var(--grn);background:var(--grnbg)}
+.qcm .opts button.bad,.pick .opts button.bad{border-color:var(--red);background:var(--redbg)}
+.pick .opts button.on{border-color:var(--blue2);background:var(--blbg)}
+.qcm p.qq{margin:0;font-weight:600}
+.qcm .opts.row{flex-direction:row;flex-wrap:wrap}
+select{font:16px "Source Sans 3";min-height:40px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:4px 8px}
+select.good{border-color:var(--grn);background:var(--grnbg)}select.bad{border-color:var(--red);background:var(--redbg)}
+table.t{border-collapse:collapse;margin:10px 0;width:100%}
+table.t th,table.t td{border:1px solid var(--line);padding:8px;text-align:left}
+table.t th{background:var(--gry)}
+.ord{display:grid;gap:10px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin:10px 0}
+@media(max-width:620px){.ord{grid-template-columns:minmax(0,1fr)}}
+.ord .col{border:1px dashed var(--line);border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:6px;min-height:80px}
+.ord .col>small{color:var(--mute)}
+.ord .ans button{border-color:var(--blue2)}
+.ord .ans button.good{border-color:var(--grn);background:var(--grnbg)}.ord .ans button.bad{border-color:var(--red);background:var(--redbg)}
+.fig{position:relative;margin:12px 0}
+.fig svg{width:100%;height:auto;display:block;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.fig svg text{fill:var(--ink);font:14px "Source Sans 3",sans-serif}
+.fig svg .lt{font:italic 700 17px "Source Sans 3",serif}
+.rng{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 0}
+.rng input[type=range]{flex:1 1 220px;min-height:44px;accent-color:#0e4d64}
+.arrows{display:grid;gap:8px;margin:10px 0}
+.arrows .r{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.arrows .r b{min-width:11em}
+.arrows button.on{background:var(--blbg)}.arrows button.good{border-color:var(--grn);background:var(--grnbg)}.arrows button.bad{border-color:var(--red);background:var(--redbg)}
+.sym{display:flex;flex-wrap:wrap;gap:8px}
+.sym button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 10px}
+.sym svg{width:84px;height:44px}
+</style>
+
+<main id="main">
+
+<div class="exh"><h2>Exercice 1 – Le train miniature</h2><p>Deux DEL identiques et un conducteur ohmique $R = 40\ \Omega$, alimentés par une pile. Une DEL fonctionne sans risque si l'intensité qui la traverse vaut au maximum $40\ \text{mA}$.</p></div>
+
+<!-- ===================== EX1 Q1 ===================== -->
+<section class="q" id="e1q1" data-t="Ex1 · Q1">
+<h3><span class="n">Q1</span>Flécher les tensions manquantes</h3>
+<div class="call ob"><b>Deux règles à connaître par cœur</b>
+<b>Convention récepteur</b> : pour un récepteur (conducteur ohmique, DEL, lampe…), la flèche de tension est dessinée <b>en sens inverse du courant</b>. Pour le générateur (convention générateur), elle est dans le <b>même sens</b> que le courant.<br>
+<b>Nomenclature</b> : la tension $U_{XY}$ est représentée par une flèche qui part de $Y$ et dont <b>la pointe est sur $X$</b> (la première lettre). On écrit toujours le nom, avec ses indices, à côté de la flèche.</div>
+<div class="call at"><b>Points d'attention</b>Les fils ont aussi une tension à flécher ($U_{AE}$, $U_{CB}$). Pour les deux DEL en dérivation, une seule flèche suffit : elles sont entre les mêmes points $D$ et $C$. Ne confonds pas les flèches de tension (vertes, à côté du fil) avec la flèche du courant (rouge, sur le fil).</div>
+<div class="step"><h4>À toi : oriente chaque flèche verte et nomme-la</h4>
+<p>Le courant $I$ (en rouge) sort par la borne $+$ de la pile. Clique sur « Inverser » pour changer le sens d'une flèche, puis choisis son nom.</p>
+<div class="fig"><svg id="sch1" viewBox="0 0 640 445" role="img" aria-label="Schéma du circuit du train miniature avec flèches de tension à orienter"></svg></div>
+<div class="grp"><div class="arrows" id="arr1"></div>
+<div class="chk"><button class="go" data-arrchk>Vérifier mes flèches</button><span class="fb"></span></div></div>
+</div>
+</section>
+
+<!-- ===================== EX1 Q2 ===================== -->
+<section class="q" id="e1q2" data-t="Ex1 · Q2">
+<h3><span class="n">Q2</span>Tension aux bornes de la DEL 2</h3>
+<div class="enonce">$U_{DEL1} = U_{DC} = 1{,}9\ \text{V}$. Déterminer $U_{DEL2}$. Justifier.</div>
+<div class="qcm" data-good="1"><p class="qq">Quelle justification est correcte ?</p><div class="opts">
+<button data-fb="Non : que les DEL soient identiques ou non, ce n'est pas ce qui justifie l'égalité des tensions. Deux dipôles différents en dérivation ont aussi la même tension. « Identiques » servira à la question 5, pour les intensités.">Les deux DEL sont identiques, donc elles ont la même tension.</button>
+<button data-fb="Oui : des dipôles montés en dérivation ont la même tension à leurs bornes.">Les deux DEL sont montées en dérivation, donc elles ont la même tension à leurs bornes.</button>
+<button data-fb="Non : c'est l'intensité qui se partage à un nœud (loi des nœuds), pas la tension.">La tension se partage entre les deux DEL : $\dfrac{1{,}9}{2} = 0{,}95\ \text{V}$.</button>
+<button data-fb="Non : regarde le schéma, les DEL sont sur deux branches différentes entre $D$ et $C$ : elles sont en dérivation.">Les deux DEL sont en série.</button>
+</div><span class="fb"></span></div>
+<div class="chk" data-ans="1.9" data-tol="0.02"><label>$U_{DEL2}$ (en $\text{V}$) :</label><input class="v" inputmode="decimal"><button>Vérifier</button><span class="fb" data-ok="Oui : « Les deux DEL sont en dérivation, donc $U_{DEL2} = U_{DEL1} = U_{DC} = 1{,}9\ \text{V}$. »" data-ko="Non. Deux dipôles en dérivation ont la même tension."></span></div>
+<div class="call ob"><b>À retenir</b>Dérivation → <b>même tension</b>. Le mot « identiques » ne justifie rien ici.</div>
+</section>
+
+<!-- ===================== EX1 Q3 ===================== -->
+<section class="q" id="e1q3" data-t="Ex1 · Q3">
+<h3><span class="n">Q3</span>$U_{ED}$ par la loi des mailles</h3>
+<div class="enonce">$U_{AB} = 4{,}5\ \text{V}$ et $U_{DC} = 1{,}9\ \text{V}$. Déterminer $U_{ED}$ et préciser le nom de la loi utilisée.</div>
+<div class="call ob"><b>Pas de raccourci</b>Toutes les étapes vues en cours s'écrivent, dans l'ordre. Écrire directement « $U_{ED} = 4{,}5 - 1{,}9$ » ne suffit pas.</div>
+<div class="call rt"><b>Méthode : écrire la loi des mailles</b>On parcourt la maille $ABCDEA$. Les tensions fléchées dans un sens sont comptées $+$, celles fléchées dans l'autre sens $-$, et la somme est nulle. Ici, $U_{AB}$ est fléchée dans un sens, $U_{AE}$, $U_{ED}$, $U_{DC}$ et $U_{CB}$ dans l'autre :
+$$U_{AB} - U_{AE} - U_{ED} - U_{DC} - U_{CB} = 0 \quad\text{ou}\quad U_{AB} = U_{AE} + U_{ED} + U_{DC} + U_{CB}$$</div>
+<div class="step"><h4>Étape 1 – Remettre la rédaction dans l'ordre</h4>
+<div class="ord" data-ans="a,b,c,d,e,f">
+<div class="col src"><small>Lignes en désordre</small>
+<button data-k="e">$U_{ED} = U_{AB} - U_{DC}$</button>
+<button data-k="c">$U_{AE} = U_{CB} = 0\ \text{V}$ car ce sont des fils.</button>
+<button data-k="f">$U_{ED} = 4{,}5 - 1{,}9 = 2{,}6\ \text{V}$</button>
+<button data-k="a">On utilise la loi des mailles.</button>
+<button data-k="d">$U_{AB} - U_{ED} - U_{DC} = 0$</button>
+<button data-k="b">$U_{AB} - U_{AE} - U_{ED} - U_{DC} - U_{CB} = 0$</button>
+</div>
+<div class="col ans"><small>Ta rédaction</small></div>
+</div>
+<div class="chk"><button class="go" data-ordchk>Vérifier l'ordre</button><span class="fb" data-ok="C'est la rédaction attendue : loi nommée, équation complète, fils, équation simplifiée, expression littérale, puis calcul." data-ko="Pas encore. Ordre : nom de la loi → équation complète → fils → équation simplifiée → expression de $U_{ED}$ → calcul."></span></div>
+</div>
+<div class="step"><h4>Étape 2 – Attention aux signes</h4>
+<div class="qcm" data-good="2"><p class="qq">Quelle équation de maille est correcte ?</p><div class="opts">
+<button data-fb="Non : $U_{DC}$ ne se compte qu'une fois. Les deux DEL sont entre les mêmes points $D$ et $C$.">$U_{AB} = U_{AE} + U_{ED} + U_{DC} + U_{DC} + U_{CB}$</button>
+<button data-fb="Non : $U_{AB}$ est fléchée en sens inverse des autres, elle n'a pas le même signe.">$U_{AB} + U_{AE} + U_{ED} + U_{DC} + U_{CB} = 0$</button>
+<button data-fb="Oui : toutes les tensions de la maille, chacune une seule fois, avec les bons signes.">$U_{AB} = U_{AE} + U_{ED} + U_{DC} + U_{CB}$</button>
+</div><span class="fb"></span></div>
+<div class="chk" data-ans="2.6" data-tol="0.02"><label>$U_{ED}$ (en $\text{V}$) :</label><input class="v" inputmode="decimal"><button>Vérifier</button><span class="fb" data-ok="Oui : $U_{ED} = 2{,}6\ \text{V}$." data-ko="Non. $U_{ED} = U_{AB} - U_{DC}$ : on soustrait, on n'additionne pas."></span></div>
+</div>
+</section>
+
+<!-- ===================== EX1 Q4 ===================== -->
+<section class="q" id="e1q4" data-t="Ex1 · Q4">
+<h3><span class="n">Q4</span>Intensité $I$ dans le conducteur ohmique</h3>
+<div class="enonce">Déterminer l'intensité $I$ qui traverse le conducteur ohmique ($R = 40\ \Omega$). Préciser le nom de la loi utilisée et écrire le résultat en notation scientifique.</div>
+<div class="step"><h4>Étape 1 – Nommer la loi et la retourner</h4>
+<p>« On utilise la loi d'Ohm » : $U_{ED} = R \times I$. On cherche $I$ : on divise les deux membres par $R$.</p>
+<div class="qcm" data-good="2"><p class="qq">Isoler $I$ dans $U_{ED} = R \times I$ :</p><div class="opts">
+<button data-fb="Non : $I$ est multiplié par $R$, on divise par $R$ pour l'isoler.">$I = U_{ED} \times R$</button>
+<button data-fb="Non : la fraction est à l'envers. Vérifie avec des nombres : $6 = 2 \times 3$ donne $3 = \dfrac{6}{2}$.">$I = \dfrac{R}{U_{ED}}$</button>
+<button data-fb="Oui : $I = \dfrac{U_{ED}}{R}$.">$I = \dfrac{U_{ED}}{R}$</button>
+</div><span class="fb"></span></div>
+</div>
+<div class="step"><h4>Étape 2 – Quelle tension ?</h4>
+<div class="call ob"><b>Toujours les indices</b>On écrit $U_{ED}$, jamais « $U$ » tout seul. C'est l'indice qui te dit quelle valeur prendre : la loi d'Ohm s'applique au conducteur ohmique, donc avec la tension <b>à ses bornes</b>, $U_{ED}$.</div>
+<div class="qcm" data-good="0"><p class="qq">Quelle valeur de tension utiliser ?</p><div class="opts">
+<button data-fb="Oui : c'est la tension aux bornes du conducteur ohmique, trouvée en Q3.">$U_{ED} = 2{,}6\ \text{V}$</button>
+<button data-fb="Non : $U_{AB}$ est la tension de la pile, pas celle du conducteur ohmique.">$U_{AB} = 4{,}5\ \text{V}$</button>
+<button data-fb="Non : $U_{DC}$ est la tension aux bornes des DEL.">$U_{DC} = 1{,}9\ \text{V}$</button>
+</div><span class="fb"></span></div>
+<div class="chk" data-ans="0.065" data-tol="0.02"><label>$I$ (en $\text{A}$) :</label><input class="v" inputmode="decimal"><button>Vérifier</button><span class="fb" data-ok="Oui : $I = \dfrac{2{,}6}{40} = 0{,}065\ \text{A}$. $U$ en $\text{V}$ et $R$ en $\Omega$ donnent $I$ en $\text{A}$." data-ko="Non. $I = \dfrac{U_{ED}}{R} = \dfrac{2{,}6}{40}$, résultat en ampères."></span></div>
+</div>
+<div class="step"><h4>Étape 3 – La notation scientifique, avec l'unité</h4>
+<div class="call rt"><b>Rappel</b>Notation scientifique : $a \times 10^{n}$ avec <b>un seul chiffre non nul avant la virgule</b> ($1 \leqslant a &lt; 10$), suivi de l'unité.</div>
+<div class="qcm" data-good="3"><p class="qq">Quelle écriture est attendue ?</p><div class="opts">
+<button data-fb="Juste, mais ce n'est pas la notation scientifique demandée.">$I = 0{,}065\ \text{A}$</button>
+<button data-fb="Non : $65$ a deux chiffres avant la virgule.">$I = 65 \times 10^{-3}\ \text{A}$</button>
+<button data-fb="Non : l'unité manque.">$I = 6{,}5 \times 10^{-2}$</button>
+<button data-fb="Oui : notation scientifique et unité.">$I = 6{,}5 \times 10^{-2}\ \text{A}$</button>
+</div><span class="fb"></span></div>
+</div>
+</section>
+
+<!-- ===================== EX1 Q5 ===================== -->
+<section class="q" id="e1q5" data-t="Ex1 · Q5">
+<h3><span class="n">Q5</span>Intensité dans chaque DEL</h3>
+<div class="enonce">Déterminer $I_{DEL}$, préciser la loi utilisée, donner le résultat en milliampères. Les DEL risquent-elles de s'abîmer ?</div>
+<div class="step"><h4>Étape 1 – La loi des nœuds au nœud $D$</h4>
+$$I = I_{DEL1} + I_{DEL2}$$
+<div class="qcm" data-good="2"><p class="qq">Qu'est-ce qui permet d'écrire $I_{DEL} = \dfrac{I}{2}$ ?</p><div class="opts">
+<button data-fb="Non : la dérivation donne la même <b>tension</b>, pas forcément la même intensité. Deux DEL différentes en dérivation ne se partageraient pas le courant à parts égales.">Les DEL sont en dérivation.</button>
+<button data-fb="Non : un courant ne se partage pas toujours en deux parts égales.">À un nœud, le courant se partage toujours en deux.</button>
+<button data-fb="Oui : comme les DEL sont identiques, $I_{DEL1} = I_{DEL2}$, et la loi des nœuds donne $I = 2 \times I_{DEL}$.">Les DEL sont identiques, donc $I_{DEL1} = I_{DEL2}$.</button>
+</div><span class="fb"></span></div>
+<div class="call ob"><b>Phrase obligatoire</b>« Les DEL sont identiques, donc $I_{DEL1} = I_{DEL2} = I_{DEL}$. » C'est elle qui autorise la division par $2$. Comparer avec la Q2 : « identiques » ne servait à rien pour la tension, il sert ici pour l'intensité.</div>
+</div>
+<div class="step"><h4>Étape 2 – Calcul et conversion en $\text{mA}$</h4>
+$$I_{DEL} = \frac{I}{2} = \frac{6{,}5 \times 10^{-2}}{2} = 3{,}25 \times 10^{-2}\ \text{A}$$
+<div class="call rt"><b>Conversion</b>$1\ \text{A} = 1000\ \text{mA}$ : pour passer des ampères aux milliampères, on <b>multiplie par $1000$</b>.</div>
+<div class="chk" data-ans="32.5" data-tol="0.03"><label>$I_{DEL}$ (en $\text{mA}$) :</label><input class="v" inputmode="decimal"><button>Vérifier</button><span class="fb" data-ok="Oui : $I_{DEL} = 3{,}25 \times 10^{-2} \times 1000 \approx 33\ \text{mA}$." data-ko="Non. Multiplie le résultat en ampères par $1000$."></span></div>
+</div>
+<div class="step"><h4>Étape 3 – Conclure</h4>
+<div class="qcm" data-good="1"><p class="qq">Conclusion :</p><div class="opts">
+<button data-fb="Non : compare dans la même unité. $33\ \text{mA} &lt; 40\ \text{mA}$.">$0{,}033 &lt; 40$, donc on ne peut pas conclure.</button>
+<button data-fb="Oui : on compare dans la même unité et on répond à la question posée.">$I_{DEL} = 33\ \text{mA} &lt; 40\ \text{mA}$ : les DEL fonctionnent sans risque.</button>
+<button data-fb="Non : $33\ \text{mA}$ est inférieur à $40\ \text{mA}$.">Les DEL vont s'abîmer.</button>
+</div><span class="fb"></span></div>
+</div>
+</section>
+
+<!-- ===================== EX1 Q6 ===================== -->
+<section class="q" id="e1q6" data-t="Ex1 · Q6">
+<h3><span class="n">Q6</span>Le point de fonctionnement</h3>
+<div class="call rt"><b>Définition</b>Le point de fonctionnement est le <b>point d'intersection</b> des deux caractéristiques : celle de la pile (en bleu) et celle de l'ensemble DEL + conducteur ohmique (en rouge).</div>
+<div class="call ob"><b>Le tracé doit apparaître sur le graphique</b>On trace en pointillés les lectures, du point d'intersection jusqu'aux deux axes, puis on donne les coordonnées <b>avec leurs unités</b>.</div>
+<div class="step"><h4>Étape 1 – Trouver l'intersection</h4>
+<p>Déplace le curseur jusqu'au point où les deux caractéristiques se croisent.</p>
+<div class="fig"><svg id="pf" viewBox="0 0 640 330" role="img" aria-label="Caractéristiques de la pile et de l'ensemble DEL et conducteur ohmique"></svg></div>
+<div class="rng"><label for="pfr">Intensité : <b id="pfv"></b></label><input type="range" id="pfr" min="0" max="85" step="0.5" value="20"></div>
+<p id="pfmsg" class="fb" style="padding:8px 12px"></p>
+<div class="chk" data-ans="65" data-tol="0.04"><label>$I$ (en $\text{mA}$) :</label><input class="v" inputmode="decimal"><button>Vérifier</button><span class="fb" data-ok="Oui : $I = 65\ \text{mA}$." data-ko="Non. Lis l'abscisse du point d'intersection : un grand carreau vaut $10\ \text{mA}$."></span></div>
+<div class="chk" data-ans="4.5" data-tol="0.03"><label>$U$ (en $\text{V}$) :</label><input class="v" inputmode="decimal"><button>Vérifier</button><span class="fb" data-ok="Oui : $U = 4{,}5\ \text{V}$. Point de fonctionnement : $(65\ \text{mA}\ ;\ 4{,}5\ \text{V})$." data-ko="Non. Lis l'ordonnée du point d'intersection."></span></div>
+</div>
+<div class="step"><h4>Étape 2 – Une conclusion cohérente</h4>
+<div class="qcm" data-good="2"><p class="qq">Ces valeurs confirment-elles les résultats précédents ?</p><div class="opts">
+<button data-fb="Non : $65\ \text{mA} = 0{,}065\ \text{A} = 6{,}5 \times 10^{-2}\ \text{A}$. Il faut comparer dans la même unité.">Non, car $65 \neq 6{,}5 \times 10^{-2}$.</button>
+<button data-fb="Incomplet : coordonnées sans unités et pas de comparaison.">Oui, le point est $(65\ ;\ 4{,}5)$.</button>
+<button data-fb="Oui : comparaison dans la même unité avec les résultats des questions 3 et 4.">Oui : $65\ \text{mA} = 6{,}5 \times 10^{-2}\ \text{A}$, c'est l'intensité $I$ trouvée en Q4, et $4{,}5\ \text{V}$ est bien $U_{AB}$.</button>
+</div><span class="fb"></span></div>
+</div>
+</section>
+
+<div class="exh"><h2>Exercice 2 – La thermistance</h2><p>La résistance $R_{Th}$ d'une thermistance varie avec la température $\theta$. Circuit : générateur ($U_{AB} = 4{,}5\ \text{V}$), conducteur ohmique $R = 100\ \Omega$, thermistance, ampèremètre ($I = 18\ \text{mA}$).</p></div>
+
+<!-- ===================== EX2 Q1 ===================== -->
+<section class="q" id="e2q1" data-t="Ex2 · Q1">
+<h3><span class="n">Q1</span>Bornes $+$ et $-$ du générateur</h3>
+<div class="fig"><svg id="sch2" viewBox="0 0 640 400" role="img" aria-label="Schéma du circuit avec la thermistance"></svg></div>
+<div class="step"><h4>Étape 1 – Reconnaître le générateur</h4>
+<div class="call ob"><b>Les symboles normalisés se connaissent par cœur</b>Sans eux, on ne sait pas lire un schéma. Revois la fiche des symboles du cours.</div>
+<div class="qcm" data-good="3"><p class="qq">Lequel de ces symboles est celui du générateur ?</p><div class="opts row sym" id="syms"></div><span class="fb"></span></div>
+</div>
+<div class="step"><h4>Étape 2 – Placer les bornes</h4>
+<div class="call rt"><b>Règle</b>À l'extérieur du générateur, le courant <b>sort par la borne $+$</b> et revient par la borne $-$.</div>
+<div class="qcm" data-good="0"><p class="qq">Le courant $I$ est fléché vers la gauche, du générateur vers l'ampèremètre. Où est la borne $+$ ?</p><div class="opts">
+<button data-fb="Oui : le courant sort du générateur par la gauche, donc la borne $+$ est côté $A$ et la borne $-$ côté $B$.">Côté gauche (vers l'ampèremètre et $A$)</button>
+<button data-fb="Non : le courant sort par la borne $+$. Il sort ici vers la gauche.">Côté droit (vers $B$)</button>
+</div><span class="fb"></span></div>
+</div>
+</section>
+
+<!-- ===================== EX2 Q2 ===================== -->
+<section class="q" id="e2q2" data-t="Ex2 · Q2">
+<h3><span class="n">Q2</span>$\theta$ et $R_{Th}$ sont-elles proportionnelles ?</h3>
+<div class="fig"><svg id="th" viewBox="0 0 640 340" role="img" aria-label="Résistance de la thermistance en fonction de la température"></svg></div>
+<div class="call ob"><b>On justifie avec le graphique</b>Deux grandeurs sont proportionnelles si leur représentation graphique est <b>une droite passant par l'origine</b>. Les deux conditions sont nécessaires : être une droite <b>et</b> passer par l'origine.</div>
+<div class="step"><h4>Étape 1 – Reconnaître une proportionnalité</h4>
+<div class="qcm" data-good="0"><p class="qq">Lequel de ces graphiques traduit une proportionnalité ?</p><div class="opts row sym" id="props"></div><span class="fb"></span></div>
+</div>
+<div class="step"><h4>Étape 2 – La phrase réponse</h4>
+<div class="call ob"><b>Phrase de cours, mot pour mot</b>Tout le vocabulaire de la phrase est indispensable. On l'écrit exactement comme en cours, sans la modifier.</div>
+<div class="qcm" data-good="3"><p class="qq">Quelle phrase faut-il écrire ?</p><div class="opts">
+<button data-fb="Non : une droite n'est pas « proportionnelle ». Ce sont les grandeurs qui sont proportionnelles.">Ce n'est pas une droite proportionnelle.</button>
+<button data-fb="Non : formulation vague. Il faut dire ce que le graphique n'est pas : une droite passant par l'origine.">La droite n'est pas droite, donc ce n'est pas proportionnel.</button>
+<button data-fb="Insuffisant : il manque la condition « droite ». Une courbe qui passerait par l'origine ne serait pas forcément une proportionnalité.">La courbe ne passe pas par 0.</button>
+<button data-fb="Oui : c'est la phrase attendue, avec tout son vocabulaire.">Le graphique n'est pas une droite passant par l'origine, donc la température $\theta$ et la résistance $R_{Th}$ ne sont pas proportionnelles.</button>
+<button data-fb="Non : que $R_{Th}$ diminue quand $\theta$ augmente ne dit rien sur la proportionnalité. On utilise la forme du graphique.">Non, car quand $\theta$ augmente, $R_{Th}$ diminue.</button>
+</div><span class="fb"></span></div>
+</div>
+</section>
+
+<!-- ===================== EX2 Q3 ===================== -->
+<section class="q" id="e2q3" data-t="Ex2 · Q3">
+<h3><span class="n">Q3</span>$U_{ED}$ par la loi d'Ohm</h3>
+<div class="enonce">$R = 100\ \Omega$ et $I = 18\ \text{mA}$. Déterminer $U_{ED}$ et préciser le nom de la loi utilisée.</div>
+<div class="call ob"><b>Convertir avant de calculer</b>On convertit toutes les grandeurs en unités du Système international <b>avant</b> l'application numérique : $I = 18\ \text{mA} = 18 \times 10^{-3}\ \text{A}$. Calculer avec des $\text{mA}$ puis convertir le résultat n'est pas une bonne méthode.</div>
+<div class="call at"><b>Indices</b>On écrit $U_{ED} = R \times I$, pas « $U = R \times I$ ».</div>
+<div class="qcm" data-good="1"><p class="qq">Quelle rédaction est correcte ?</p><div class="opts">
+<button data-fb="Non : $I$ n'a pas été converti en ampères. Et $1800\ \text{V}$ avec une pile de $4{,}5\ \text{V}$, c'est absurde !">On utilise la loi d'Ohm : $U_{ED} = R \times I = 100 \times 18 = 1800\ \text{V}$</button>
+<button data-fb="Oui : loi nommée, indices, conversion avant le calcul, unité.">On utilise la loi d'Ohm : $U_{ED} = R \times I = 100 \times 18 \times 10^{-3} = 1{,}8\ \text{V}$</button>
+<button data-fb="Le nombre final est juste, mais la méthode non : la conversion se fait avant le calcul, pas après.">On utilise la loi d'Ohm : $U_{ED} = R \times I = 100 \times 18 = 1800\ \text{mV} = 1{,}8\ \text{V}$</button>
+<button data-fb="Non : il manque le nom de la loi et les indices de $U$.">$U = 100 \times 18 \times 10^{-3} = 1{,}8\ \text{V}$</button>
+</div><span class="fb"></span></div>
+<div class="chk" data-ans="1.8" data-tol="0.02"><label>$U_{ED}$ (en $\text{V}$) :</label><input class="v" inputmode="decimal"><button>Vérifier</button><span class="fb" data-ok="Oui : $U_{ED} = 1{,}8\ \text{V}$." data-ko="Non. $U_{ED} = 100 \times 18 \times 10^{-3}$."></span></div>
+</section>
+
+<!-- ===================== EX2 Q4-Q5 ===================== -->
+<section class="q" id="e2q4" data-t="Ex2 · Q4-Q5">
+<h3><span class="n">Q4-Q5</span>Exprimer, puis calculer $U_{DC}$</h3>
+<div class="enonce"><b>Q4.</b> En utilisant la loi des mailles, <b>exprimer</b> $U_{DC}$ en fonction de $U_{AB}$ et $U_{ED}$. <b>Q5.</b> <b>Calculer</b> $U_{DC}$.</div>
+<div class="call ob"><b>Lis le verbe de la consigne</b>On fait exactement ce qui est demandé, ni plus, ni moins.</div>
+<div class="scroll"><table class="t"><thead><tr><th>Verbe</th><th>Ce qu'on attend</th></tr></thead><tbody>
+<tr><td><b>Exprimer</b></td><td>Une relation <b>littérale</b>, avec des lettres, sans nombre : $U_{DC} = U_{AB} - U_{ED}$</td></tr>
+<tr><td><b>Calculer</b></td><td>Une valeur numérique, avec son unité</td></tr>
+<tr><td><b>Déterminer</b></td><td>Une valeur obtenue par un calcul ou une lecture graphique, avec la démarche</td></tr>
+<tr><td><b>Justifier</b></td><td>Un argument (propriété, loi, graphique) qui explique la réponse</td></tr>
+<tr><td><b>Indiquer</b>, <b>citer</b></td><td>Une réponse courte, sans calcul</td></tr></tbody></table></div>
+<div class="step"><h4>Q4 – La loi des mailles, sans raccourci</h4>
+<div class="ord" data-ans="a,b,c,d,e">
+<div class="col src"><small>Lignes en désordre</small>
+<button data-k="c">$U_{AE} = U_{CB} = 0\ \text{V}$ car ce sont des fils.</button>
+<button data-k="e">$U_{DC} = U_{AB} - U_{ED}$</button>
+<button data-k="a">On utilise la loi des mailles.</button>
+<button data-k="d">$U_{AB} - U_{ED} - U_{DC} = 0$</button>
+<button data-k="b">$U_{AB} - U_{AE} - U_{ED} - U_{DC} - U_{CB} = 0$</button>
+</div>
+<div class="col ans"><small>Ta rédaction</small></div>
+</div>
+<div class="chk"><button class="go" data-ordchk>Vérifier l'ordre</button><span class="fb" data-ok="C'est la rédaction attendue. Elle s'arrête à l'expression littérale : on demandait d'exprimer." data-ko="Pas encore. Même ordre qu'à l'exercice 1 Q3 : loi → équation complète → fils → équation simplifiée → expression."></span></div>
+<div class="qcm" data-good="1"><p class="qq">Où s'arrête la réponse à la Q4 ?</p><div class="opts">
+<button data-fb="Non : « exprimer » demande une relation littérale. Le calcul est l'objet de la Q5.">À $U_{DC} = 4{,}5 - 1{,}8 = 2{,}7\ \text{V}$</button>
+<button data-fb="Oui : une relation littérale, sans nombre.">À $U_{DC} = U_{AB} - U_{ED}$</button>
+</div><span class="fb"></span></div>
+</div>
+<div class="step"><h4>Q5 – Calculer</h4>
+<div class="chk" data-ans="2.7" data-tol="0.02"><label>$U_{DC}$ (en $\text{V}$) :</label><input class="v" inputmode="decimal"><button>Vérifier</button><span class="fb" data-ok="Oui : $U_{DC} = U_{AB} - U_{ED} = 4{,}5 - 1{,}8 = 2{,}7\ \text{V}$." data-ko="Non. $U_{DC} = U_{AB} - U_{ED}$ : on soustrait."></span></div>
+</div>
+</section>
+
+<!-- ===================== EX2 Q6 ===================== -->
+<section class="q" id="e2q6" data-t="Ex2 · Q6">
+<h3><span class="n">Q6</span>$R_{Th}$, puis la température</h3>
+<div class="enonce">Calculer $R_{Th}$, écrire le résultat en notation scientifique, puis en déduire la température mesurée.</div>
+<div class="call at"><b>Tout ce qu'on a déjà vu, réuni</b>Nommer la loi d'Ohm ; écrire les indices ($R_{Th}$, $U_{DC}$) ; retourner la formule ; convertir $I$ en ampères avant le calcul ; notation scientifique ; unité $\Omega$.</div>
+<div class="step"><h4>Étape 1 – La loi d'Ohm aux bornes de la thermistance</h4>
+<div class="qcm" data-good="2"><p class="qq">Quelle écriture est correcte ?</p><div class="opts">
+<button data-fb="Non : il faut la tension aux bornes de la thermistance, $U_{DC}$, et pas $U_{ED}$.">$R_{Th} = \dfrac{U_{ED}}{I}$</button>
+<button data-fb="Non : $U_{DC} = R_{Th} \times I$ donne $R_{Th} = \dfrac{U_{DC}}{I}$.">$R_{Th} = U_{DC} \times I$</button>
+<button data-fb="Oui, avec les indices.">$R_{Th} = \dfrac{U_{DC}}{I} = \dfrac{2{,}7}{18 \times 10^{-3}}$</button>
+<button data-fb="Non : $I$ doit être converti en ampères avant le calcul. Sinon on trouve $0{,}15\ \Omega$.">$R_{Th} = \dfrac{U_{DC}}{I} = \dfrac{2{,}7}{18}$</button>
+</div><span class="fb"></span></div>
+<div class="chk" data-ans="150" data-tol="0.02"><label>$R_{Th}$ (en $\Omega$) :</label><input class="v" inputmode="decimal"><button>Vérifier</button><span class="fb" data-ok="Oui : $R_{Th} = 150\ \Omega$." data-ko="Non. $\dfrac{2{,}7}{18 \times 10^{-3}}$, résultat en ohms."></span></div>
+<div class="qcm" data-good="1"><p class="qq">Écriture attendue :</p><div class="opts">
+<button data-fb="Juste, mais ce n'est pas la notation scientifique demandée.">$R_{Th} = 150\ \Omega$</button>
+<button data-fb="Oui : notation scientifique et unité.">$R_{Th} = 1{,}5 \times 10^{2}\ \Omega$</button>
+<button data-fb="Non : l'unité manque.">$R_{Th} = 1{,}5 \times 10^{2}$</button>
+<button data-fb="Non : $0{,}15$ commence par un $0$, ce n'est pas la notation scientifique.">$R_{Th} = 0{,}15 \times 10^{3}\ \Omega$</button>
+</div><span class="fb"></span></div>
+</div>
+<div class="step"><h4>Étape 2 – Lecture graphique tracée</h4>
+<div class="call ob"><b>Le tracé doit apparaître sur le graphique</b>On part de $R_{Th} = 150\ \Omega$ sur l'axe vertical, on va horizontalement jusqu'à la courbe, puis verticalement jusqu'à l'axe des températures. Les deux traits en pointillés sont dessinés sur la copie.</div>
+<p>Déplace le curseur de température jusqu'à ce que la courbe atteigne $150\ \Omega$.</p>
+<div class="fig"><svg id="th2" viewBox="0 0 640 340" role="img" aria-label="Lecture graphique de la température correspondant à 150 ohms"></svg></div>
+<div class="rng"><label for="thr">Température : <b id="thv"></b></label><input type="range" id="thr" min="10" max="90" step="0.5" value="40"></div>
+<p id="thmsg" class="fb" style="padding:8px 12px"></p>
+<div class="chk" data-ans="67" data-tol="0.031"><label>$\theta$ (en $°\text{C}$) :</label><input class="v" inputmode="decimal"><button>Vérifier</button><span class="fb" data-ok="Oui : $\theta \approx 67\ °\text{C}$ (une lecture entre $65$ et $69\ °\text{C}$ est correcte)." data-ko="Non. Lis l'abscisse du point de la courbe d'ordonnée $150\ \Omega$ : entre $60$ et $70\ °\text{C}$."></span></div>
+</div>
+</section>
+
+<!-- ===================== EX2 Q7 ===================== -->
+<section class="q" id="e2q7" data-t="Ex2 · Q7">
+<h3><span class="n">Q7</span>Citer un autre capteur</h3>
+<div class="call ob"><b>Capteur ou appareil ?</b>Un <b>capteur</b> est un composant qui transforme une grandeur physique (température, lumière, pression…) en grandeur électrique (résistance, tension). Un <b>appareil</b> (thermomètre, téléphone, four…) est un objet complet qui <i>contient</i> des capteurs. La question demande un capteur.</div>
+<div class="grp">
+<div class="scroll"><table class="t" id="capt"><thead><tr><th>Élément</th><th>Capteur ou appareil ?</th></tr></thead><tbody></tbody></table></div>
+<div class="chk"><button class="go" data-selchk>Vérifier</button><span class="fb" data-ok="Bravo. Exemple de réponse : « La photorésistance est un capteur de luminosité. »" data-ko="Certaines réponses sont fausses (en rouge). Un appareil est un objet complet, un capteur est le composant qui mesure."></span></div>
+</div>
+</section>
+
+<style>
+.end{max-width:900px;margin:30px auto;background:var(--blue);color:#fff;border-radius:14px;padding:clamp(20px,3vw,32px)}
+.end h2{font-size:clamp(22px,3vw,28px)}.end ul{margin:12px 0 0;padding-left:1.2em}.end li{margin:6px 0}
+</style>
+<section class="end" id="fin">
+<h2>Ta check-list pour l'interro de rattrapage</h2>
+<ul>
+<li>Fléchage : convention récepteur (flèche de tension opposée au courant), pointe sur la première lettre, nom avec indices, sans oublier les fils.</li>
+<li>Dérivation → même tension. « Identiques » ne justifie pas l'égalité des tensions.</li>
+<li>Loi des mailles : loi nommée, équation complète, fils à $0\ \text{V}$, équation simplifiée, expression littérale, calcul. Pas de raccourci.</li>
+<li>Loi d'Ohm : $U = R \times I$, bien retournée, toujours avec les indices ($U_{ED}$, $U_{DC}$, $R_{Th}$).</li>
+<li>Loi des nœuds : « les DEL sont identiques, donc $I_{DEL1} = I_{DEL2}$ » avant de diviser par $2$.</li>
+<li>Conversions <b>avant</b> le calcul ; notation scientifique ($1 \leqslant a &lt; 10$) ; unité à chaque résultat.</li>
+<li>Lecture graphique : traits de lecture dessinés, coordonnées avec unités, conclusion cohérente.</li>
+<li>Proportionnalité : « le graphique est (n'est pas) une droite passant par l'origine », mot pour mot.</li>
+<li>Symboles normalisés appris par cœur ; le courant sort par la borne $+$ du générateur.</li>
+<li>Verbes de consigne : exprimer ≠ calculer. Capteur ≠ appareil.</li>
+</ul>
+</section>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const tex=el=>{try{renderMathInElement(el,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})}catch(e){}};
+const setFb=(fb,ok,msg)=>{fb.className='fb '+(ok?'ok':'ko');fb.innerHTML=msg;tex(fb)};
+let store={};try{store=JSON.parse(localStorage.getItem('ie04')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('ie04',JSON.stringify(store))}catch(e){}};
+const sb=(b,i,r='')=>`${b}<tspan dy="5" font-size="12">${i}</tspan><tspan dy="-5">${r}</tspan>`;
+const DEFS=`<defs><marker id="mu" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--uarr)"/></marker></defs>`;
+const tri=(x,y,dir)=>{const d={l:`M${x-8} ${y}L${x+6} ${y-7}L${x+6} ${y+7}z`,r:`M${x+8} ${y}L${x-6} ${y-7}L${x-6} ${y+7}z`,u:`M${x} ${y-8}L${x-7} ${y+6}L${x+7} ${y+6}z`,d:`M${x} ${y+8}L${x-7} ${y-6}L${x+7} ${y-6}z`}[dir];return `<path d="${d}" fill="var(--iarr)"/>`};
+const dot=(x,y)=>`<circle cx="${x}" cy="${y}" r="5" fill="var(--wire)"/>`;
+const res=(x1,x2,y)=>`<rect x="${x1}" y="${y-13}" width="${x2-x1}" height="26" fill="var(--card)" stroke="var(--wire)" stroke-width="3"/>`;
+const del=(x,y)=>`<path d="M${x-14} ${y-14}L${x+12} ${y}L${x-14} ${y+14}z" fill="var(--card)" stroke="var(--wire)" stroke-width="3"/><line x1="${x+12}" y1="${y-16}" x2="${x+12}" y2="${y+16}" stroke="var(--wire)" stroke-width="3"/><path d="M${x-8} ${y-20}l6 -10m-5 1l5 -1l0 5M${x+2} ${y-20}l6 -10m-5 1l5 -1l0 5" stroke="var(--wire)" stroke-width="2" fill="none"/>`;
+
+/* ---------- schéma Ex1 ---------- */
+const P={A:[120,90],B:[520,90],E:[120,300],D:[330,300],C:[520,300]};
+const slots=[
+ {id:'AE',lab:'Fil $AE$',x1:85,y1:270,x2:85,y2:120,good:'U_{AE}',lx:40,ly:200},
+ {id:'ED',lab:'Conducteur ohmique',x1:300,y1:345,x2:140,y2:345,good:'U_{ED}',lx:220,ly:372},
+ {id:'DC',lab:'Les deux DEL',x1:500,y1:405,x2:350,y2:405,good:'U_{DC}',lx:425,ly:432},
+ {id:'CB',lab:'Fil $CB$',x1:560,y1:120,x2:560,y2:270,good:'U_{CB}',lx:600,ly:200}];
+const pairs={AE:['EA','AE'],ED:['ED','DE'],DC:['CD','DC'],CB:['CB','BC']};const chosen={};
+const state={AE:1,ED:1,DC:0,CB:1};/* 0 = sens correct, 1 = inversé */
+function drawSch1(){
+ const W='stroke="var(--wire)" stroke-width="3"';let g=DEFS;
+ g+=`<path d="M120 90H300M330 90H520V300H480M360 300H270M180 300H120V90" fill="none" ${W}/>`;
+ g+=`<line x1="300" y1="62" x2="300" y2="118" ${W}/><line x1="322" y1="74" x2="322" y2="106" stroke="var(--wire)" stroke-width="5"/><line x1="322" y1="90" x2="330" y2="90" ${W}/>`;
+ g+=`<text x="288" y="62" style="font-weight:700">+</text><text x="330" y="62" style="font-weight:700">−</text>`;
+ g+=res(180,270,300)+`<text x="225" y="275" text-anchor="middle" class="lt">R = 40 Ω</text>`;
+ g+=`<path d="M360 300V240H480V360H360V300M480 300H520" fill="none" ${W}/>`+del(420,240)+del(420,360);
+ g+=`<text x="404" y="205" class="lt">DEL 1</text><text x="352" y="388" text-anchor="end" class="lt">DEL 2</text>`;
+ for(const k in P){const[x,y]=P[k];g+=dot(x,y)+`<text x="${x+(x<200?-24:12)}" y="${y+(y<200?-10:26)}" class="lt">${k}</text>`}
+ g+=tri(200,90,'l')+`<text x="196" y="118" class="lt" style="fill:var(--iarr)">I</text>`+tri(150,300,'r')+tri(520,200,'u');
+ g+=`<line x1="470" y1="42" x2="160" y2="42" stroke="var(--uarr)" stroke-width="2.5" marker-end="url(#mu)"/><text x="300" y="32" class="lt" style="fill:var(--uarr)">${sb('U','AB')}</text>`;
+ slots.forEach((s,i)=>{const inv=state[s.id];const[x1,y1,x2,y2]=inv?[s.x2,s.y2,s.x1,s.y1]:[s.x1,s.y1,s.x2,s.y2];
+  const nm=chosen[s.id]?sb('U',chosen[s.id]):'?';
+  g+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--uarr)" stroke-width="2.5" marker-end="url(#mu)"/><text x="${s.lx}" y="${s.ly+(s.lyo||0)}" text-anchor="middle" class="lt" style="fill:var(--uarr)">${nm}</text>`});
+ $('#sch1').innerHTML=g;}
+$('#arr1').innerHTML=slots.map(s=>`<div class="r"><b>${s.lab}</b><button data-inv="${s.id}">⇄ Inverser</button>${pairs[s.id].map(n=>`<button data-nm="${s.id}" data-v="${n}" aria-pressed="false">$U_{${n}}$</button>`).join('')}</div>`).join('');
+$$('[data-inv]').forEach(b=>b.onclick=()=>{state[b.dataset.inv]^=1;drawSch1()});
+$$('[data-nm]').forEach(b=>b.onclick=()=>{chosen[b.dataset.nm]=b.dataset.v;$$(`[data-nm="${b.dataset.nm}"]`).forEach(x=>{const on=x===b;x.setAttribute('aria-pressed',on);x.classList.toggle('on',on);x.classList.remove('good','bad')});drawSch1()});
+drawSch1();
+
+/* ---------- schéma Ex2 ---------- */
+let plusShown=false;
+function drawSch2(){
+ const W='stroke="var(--wire)" stroke-width="3"';let g=DEFS;
+ g+=`<path d="M120 90H170M280 90H380M490 90H540V300H456M404 300H246M194 300H120V90" fill="none" ${W}/>`;
+ g+=res(170,280,90)+`<text x="225" y="135" text-anchor="middle" class="lt">R = 100 Ω</text>`;
+ g+=res(380,490,90)+`<path d="M400 125L470 55" stroke="var(--wire)" stroke-width="2.5"/><path d="M385 125H400" stroke="var(--wire)" stroke-width="2.5"/><text x="435" y="140" text-anchor="middle" class="lt">thermistance ${sb('R','Th')}</text>`;
+ g+=`<circle cx="220" cy="300" r="26" fill="var(--card)" ${W}/><text x="220" y="308" text-anchor="middle" style="font:700 22px sans-serif">A</text>`;
+ g+=`<circle cx="430" cy="300" r="26" fill="var(--card)" ${W}/><line x1="404" y1="300" x2="456" y2="300" ${W}/>`;
+ if(plusShown)g+=`<text x="392" y="282" style="font-weight:700;fill:var(--red);font-size:20px">+</text><text x="458" y="282" style="font-weight:700;fill:var(--red);font-size:20px">−</text>`;
+ g+=tri(330,300,'l')+`<text x="330" y="285" text-anchor="middle" class="lt" style="fill:var(--iarr)">I = 18 mA</text>`;
+ for(const[k,x,y]of[['E',120,90],['D',330,90],['C',540,90],['A',120,300],['B',540,300]])g+=dot(x,y)+`<text x="${x+(x<200?-24:x>500?12:-6)}" y="${y+(y<200?-12:28)}" class="lt">${k}</text>`;
+ const ar=(x1,y1,x2,y2,t,tx,ty)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--uarr)" stroke-width="2.5" marker-end="url(#mu)"/><text x="${tx}" y="${ty}" text-anchor="middle" class="lt" style="fill:var(--uarr)">${t}</text>`;
+ g+=ar(310,45,140,45,sb('U','ED'),225,35)+ar(520,45,350,45,sb('U','DC'),435,35)+ar(85,120,85,270,sb('U','AE'),45,200)+ar(575,270,575,120,sb('U','CB'),605,200)+ar(520,355,140,355,sb('U','AB',' = 4,5 V'),330,385);
+ $('#sch2').innerHTML=g;}
+drawSch2();
+
+/* ---------- symboles ---------- */
+const S={amp:'<circle cx="42" cy="22" r="17" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M0 22H25M59 22H84" stroke="currentColor" stroke-width="2.5"/><text x="42" y="29" text-anchor="middle" style="font:700 18px sans-serif;fill:currentColor">A</text>',
+ volt:'<circle cx="42" cy="22" r="17" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M0 22H25M59 22H84" stroke="currentColor" stroke-width="2.5"/><text x="42" y="29" text-anchor="middle" style="font:700 18px sans-serif;fill:currentColor">V</text>',
+ lamp:'<circle cx="42" cy="22" r="17" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M0 22H25M59 22H84M30 10L54 34M54 10L30 34" stroke="currentColor" stroke-width="2.5"/>',
+ gen:'<circle cx="42" cy="22" r="17" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M0 22H84" stroke="currentColor" stroke-width="2.5"/>',
+ res:'<rect x="22" y="12" width="40" height="20" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M0 22H22M62 22H84" stroke="currentColor" stroke-width="2.5"/>'};
+const symQ=[['amp','Non : c\'est l\'ampèremètre (il mesure l\'intensité).'],['volt','Non : c\'est le voltmètre (il mesure une tension).'],['lamp','Non : c\'est la lampe.'],['gen','Oui : cercle traversé par le fil, c\'est le générateur.'],['res','Non : c\'est le conducteur ohmique.']];
+$('#syms').innerHTML=symQ.map(([k,f])=>`<button data-fb="${f}" aria-label="symbole"><svg viewBox="0 0 84 44">${S[k]}</svg></button>`).join('');
+const mini=(path)=>`<svg viewBox="0 0 84 60"><path d="M8 52H80M8 52V4" stroke="currentColor" stroke-width="2" fill="none"/><path d="${path}" stroke="#d62828" stroke-width="2.5" fill="none"/></svg>`;
+const propQ=[['M8 52L76 10','Oui : une droite qui passe par l\'origine.'],['M8 36L76 8','Non : c\'est une droite, mais elle ne passe pas par l\'origine.'],['M8 52Q30 50 76 8','Non : elle passe par l\'origine, mais ce n\'est pas une droite.'],['M14 6Q22 44 76 46','Non : ce n\'est ni une droite, ni une courbe passant par l\'origine (c\'est l\'allure de la thermistance).']];
+$('#props').innerHTML=propQ.map(([p,f])=>`<button data-fb="${f}" aria-label="graphique">${mini(p)}</button>`).join('');
+
+/* ---------- capteurs ---------- */
+const capt=[['Photorésistance','Capteur'],['Thermomètre','Appareil'],['Smartphone','Appareil'],['Capteur de pression','Capteur'],['Four de cuisine','Appareil']];
+$('#capt tbody').innerHTML=capt.map(([n,a])=>`<tr><td>${n}</td><td><select data-a="${a}" aria-label="${n}"><option value="">?</option><option>Capteur</option><option>Appareil</option></select></td></tr>`).join('');
+
+/* ---------- point de fonctionnement ---------- */
+{const s=$('#pf'),r=$('#pfr'),msg=$('#pfmsg');
+ const X=i=>60+i/90*550,Y=u=>285-u/5.5*260;
+ const pts=[[0,0],[0.5,1.65],[1.5,1.88],[4,1.97],[8,2.15],[13,2.35],[22,2.75],[32,3.15],[42,3.57],[52,3.97],[62,4.38],[72,4.8],[77,5]];
+ const f=i=>{for(let k=1;k<pts.length;k++)if(i<=pts[k][0]){const[a,b]=pts[k-1],[c,d]=pts[k];return b+(d-b)*(i-a)/(c-a)}return 5};
+ let grid='';for(let i=0;i<=90;i+=10)grid+=`<line x1="${X(i)}" y1="${Y(0)}" x2="${X(i)}" y2="${Y(5.5)}" stroke="var(--line)"/>`+(i%20?'':`<text x="${X(i)}" y="${Y(0)+20}" text-anchor="middle">${i}</text>`);
+ for(let u=0;u<=5;u++)grid+=`<line x1="${X(0)}" y1="${Y(u)}" x2="${X(90)}" y2="${Y(u)}" stroke="var(--line)"/><text x="${X(0)-8}" y="${Y(u)+5}" text-anchor="end">${u}</text>`;
+ grid+=`<text x="${X(0)}" y="${Y(5.5)-6}">Tension (V)</text><text x="${X(90)}" y="${Y(0)+38}" text-anchor="end">Intensité (mA)</text>`;
+ grid+=`<line x1="${X(0)}" y1="${Y(4.5)}" x2="${X(80)}" y2="${Y(4.5)}" stroke="#2a7bd5" stroke-width="3"/><text x="${X(80)+4}" y="${Y(4.5)+5}" style="fill:#2a7bd5">pile</text>`;
+ grid+=`<polyline points="${pts.map(([i,u])=>X(i)+','+Y(u)).join(' ')}" fill="none" stroke="#d62828" stroke-width="3"/><text x="${X(77)-8}" y="${Y(5)-6}" text-anchor="end" style="fill:#d62828">DEL + R</text>`;
+ const draw=()=>{const i=+r.value;$('#pfv').textContent=String(i).replace('.',',')+' mA';const u=f(i),ok=Math.abs(i-65)<=1.5;
+  let g=grid+`<line x1="${X(i)}" y1="${Y(0)}" x2="${X(i)}" y2="${Y(5.5)}" stroke="var(--blue2)" stroke-width="1.5"/><circle cx="${X(i)}" cy="${Y(u)}" r="6" fill="#d62828"/><circle cx="${X(i)}" cy="${Y(4.5)}" r="6" fill="#2a7bd5"/>`;
+  if(ok){g+=`<path d="M${X(65)} ${Y(4.5)}V${Y(0)}M${X(65)} ${Y(4.5)}H${X(0)}" stroke="var(--grn)" stroke-width="2.5" stroke-dasharray="6 5" fill="none"/><circle cx="${X(65)}" cy="${Y(4.5)}" r="8" fill="none" stroke="var(--grn)" stroke-width="3"/>`;
+   setFb(msg,true,'Les deux caractéristiques se croisent : voici le point de fonctionnement, avec ses traits de lecture en pointillés. Lis ses coordonnées.')}
+  else setFb(msg,false,i<65?'Le point rouge est sous le point bleu : augmente l\'intensité.':'Le point rouge est au-dessus du point bleu : diminue l\'intensité.');
+  s.innerHTML=g};r.oninput=draw;draw();}
+
+/* ---------- graphique thermistance ---------- */
+const TH=[[10,990],[20,500],[30,330],[40,250],[50,200],[60,168],[70,142],[80,125],[90,110]];
+const thf=t=>{for(let k=1;k<TH.length;k++)if(t<=TH[k][0]){const[a,b]=TH[k-1],[c,d]=TH[k];return b+(d-b)*(t-a)/(c-a)}return 110};
+const thBase=()=>{const X=t=>60+t/95*560,Y=r=>300-r/1050*280;let g='';
+ for(let t=0;t<=90;t+=5)g+=`<line x1="${X(t)}" y1="${Y(0)}" x2="${X(t)}" y2="${Y(1050)}" stroke="var(--line)" stroke-width="${t%10?0.5:1}"/>`+(t%10||!t?'':`<text x="${X(t)}" y="${Y(0)+20}" text-anchor="middle">${t}</text>`);
+ for(let r=0;r<=1000;r+=50)g+=`<line x1="${X(0)}" y1="${Y(r)}" x2="${X(95)}" y2="${Y(r)}" stroke="var(--line)" stroke-width="${r%200?0.5:1}"/>`+(r%200||!r?'':`<text x="${X(0)-8}" y="${Y(r)+5}" text-anchor="end">${r}</text>`);
+ g+=`<text x="${X(0)}" y="${Y(1050)-4}">${sb('R','Th',' (Ω)')}</text><text x="${X(95)}" y="${Y(0)+38}" text-anchor="end">θ (°C)</text>`;
+ g+=`<polyline points="${TH.map(([t,r])=>X(t)+','+Y(r)).join(' ')}" fill="none" stroke="var(--ink)" stroke-width="2.5"/>`+TH.map(([t,r])=>`<path d="M${X(t)-5} ${Y(r)}h10M${X(t)} ${Y(r)-5}v10" stroke="var(--ink)" stroke-width="2"/>`).join('');
+ return {g,X,Y}};
+$('#th').setAttribute('viewBox','0 0 640 340');$('#th').innerHTML=thBase().g;
+{const s=$('#th2'),r=$('#thr'),msg=$('#thmsg');const B=thBase();
+ const draw=()=>{const t=+r.value,R=thf(t),ok=Math.abs(R-150)<=4;$('#thv').textContent=String(t).replace('.',',')+' °C';
+  let g=B.g+`<line x1="${B.X(0)}" y1="${B.Y(150)}" x2="${B.X(95)}" y2="${B.Y(150)}" stroke="var(--blue2)" stroke-width="1.5"/><text x="${B.X(95)}" y="${B.Y(150)-6}" text-anchor="end" style="fill:var(--blue2)">150 Ω</text><circle cx="${B.X(t)}" cy="${B.Y(R)}" r="6" fill="#d62828"/>`;
+  if(ok){g+=`<path d="M${B.X(0)} ${B.Y(150)}H${B.X(t)}V${B.Y(0)}" stroke="var(--grn)" stroke-width="2.5" stroke-dasharray="6 5" fill="none"/>`;setFb(msg,true,'La courbe atteint $150\\ \\Omega$ : voici les deux traits de lecture à reproduire sur ta copie. Lis la température sur l\'axe horizontal.')}
+  else setFb(msg,false,R>150?'Ici $R_{Th}$ est encore supérieure à $150\\ \\Omega$ : augmente la température.':'Ici $R_{Th}$ est inférieure à $150\\ \\Omega$ : diminue la température.');
+  s.innerHTML=g};r.oninput=draw;draw();}
+
+/* ---------- progression ---------- */
+const secs=$$('section.q');
+function refresh(){$('#nav').innerHTML=secs.map((s,i)=>{const w=$$('[data-w]',s),ok=w.length&&w.every(e=>store[e.dataset.w]);
+  return (i===0?'<span class="ex">Ex. 1</span>':'')+(s.id==='e2q1'?'<span class="ex">Ex. 2</span>':'')+`<a href="#${s.id}" class="${ok?'ok':''}">${s.dataset.t.split('· ')[1]}${ok?' ✓':''}</a>`}).join('')+'<a href="#fin">Check-list</a>'}
+function markDone(el){const w=el.closest('[data-w]')||el;if(w.dataset.w){store[w.dataset.w]=1;save();const st=el.closest('.step');if(st)st.classList.add('done');refresh()}}
+let wid=0;$$('.chk[data-ans],.qcm,.grp,.ord,.pick').forEach(e=>e.dataset.w='w'+(wid++));
+
+/* ---------- flèches Ex1 ---------- */
+$('[data-arrchk]').onclick=()=>{const fb=$('[data-arrchk]').nextElementSibling;let errs=[];
+ slots.forEach(s=>{const v=chosen[s.id],okDir=!state[s.id],okName=v&&('U_{'+v+'}')===s.good;$$(`[data-nm="${s.id}"]`).forEach(x=>{x.classList.remove('good','bad');if(x.dataset.v===v)x.classList.add(okName?'good':'bad')});
+  if(!okDir)errs.push(`${s.lab} : la flèche doit être en sens inverse du courant (convention récepteur).`);
+  if(!okName)errs.push(`${s.lab} : ${v?'le nom ne correspond pas : la pointe de la flèche est sur la première lettre.':'il manque le nom de la tension.'}`)});
+ const ok=!errs.length;setFb(fb,ok,ok?'Bravo : quatre flèches en convention récepteur, chacune nommée avec ses indices, pointe sur la première lettre.':errs.map(e=>'• '+e).join('<br>'));if(ok)markDone($('#arr1').closest('.grp'))};
+
+/* ---------- saisies numériques ---------- */
+const num=t=>{t=String(t).trim().replace(/\s/g,'').replace(/,/g,'.').replace(/[a-zA-Zµ·/⁻¹°Ω]+$/,'');t=t.replace(/[×x*]10\^?/i,'e').replace(/^10\^/,'1e');return t===''?NaN:Number(t)};
+$$('.chk[data-ans]').forEach(c=>{const i=$('input',c),b=$('button',c),fb=$('.fb',c);
+ const go=()=>{const v=num(i.value),a=+c.dataset.ans,ok=Math.abs(v-a)<=Math.abs(a)*(+c.dataset.tol);
+  setFb(fb,ok,ok?fb.dataset.ok:(isNaN(v)?'Écris un nombre (virgule ou point acceptés, ex. 6,5e-2).':fb.dataset.ko));if(ok)markDone(c)};
+ b.onclick=go;i.onkeydown=e=>{if(e.key==='Enter')go()}});
+
+/* ---------- QCM ---------- */
+$$('.qcm[data-good]').forEach(q=>{const bs=$$('.opts>button',q),fb=q.querySelector(':scope>.fb');
+ bs.forEach((b,i)=>b.onclick=()=>{const ok=i===+q.dataset.good;bs.forEach(x=>x.classList.remove('good','bad'));b.classList.add(ok?'good':'bad');setFb(fb,ok,b.dataset.fb);if(ok){markDone(q);if(q.closest('#e2q1')&&q.querySelector('.opts:not(.sym)')){plusShown=true;drawSch2()}}})});
+
+/* ---------- listes déroulantes ---------- */
+$$('[data-selchk]').forEach(b=>b.onclick=()=>{const g=b.closest('.grp'),ss=$$('select',g);let ok=true;
+ ss.forEach(s=>{const r=s.value===s.dataset.a;s.className=r?'good':'bad';ok=ok&&r});const fb=$('.fb',b.parentNode);setFb(fb,ok,ok?fb.dataset.ok:fb.dataset.ko);if(ok)markDone(g)});
+
+/* ---------- remise en ordre ---------- */
+$$('.ord').forEach(o=>{const src=$('.src',o),ans=$('.ans',o);
+ $$('button',src).forEach(b=>b.onclick=()=>{(b.parentNode===src?ans:src).appendChild(b);b.classList.remove('good','bad')});
+ const c=o.nextElementSibling,btn=$('[data-ordchk]',c),fb=$('.fb',c);
+ btn.onclick=()=>{const want=o.dataset.ans.split(','),got=$$('button',ans);
+  got.forEach((b,i)=>{b.classList.remove('good','bad');b.classList.add(b.dataset.k===want[i]?'good':'bad')});
+  const ok=got.length===want.length&&got.every((b,i)=>b.dataset.k===want[i]);setFb(fb,ok,ok?fb.dataset.ok:fb.dataset.ko);if(ok)markDone(o)}});
+
+refresh();tex(document.body);
+$$('.step').forEach(st=>{const w=$$('[data-w]',st);if(w.length&&w.every(e=>store[e.dataset.w]))st.classList.add('done')});
+}
+</script>
+</body>
+</html>
